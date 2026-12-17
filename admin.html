@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Margin Tool – Admin</title>
+<link rel="stylesheet" href="style.css?v=f45b33ce">
+<script src="config.js?v=ed392172"></script>
+<script src="admin.js?v=d8295a34" defer></script>
+</head>
+<body class="admin">
+<header><div class="brand">Quote Margin Tool · Admin</div><div class="hdr-r"><a href="./" class="small">Quote page</a><div id="who" class="who small" hidden><span class="name"></span><button>Sign out</button></div></div></header>
+<main>
+  <div id="status" class="status">Loading…</div>
+  <div id="error" class="error" hidden></div>
+  <section id="signin" class="signin" hidden>
+    <div class="big">Sign in</div>
+    <p class="dim">Use your RWD Microsoft account.</p>
+    <button id="btnSignIn" class="primary">Sign in with Microsoft</button>
+  </section>
+
+  <section id="admin" hidden>
+    <div class="card">
+      <h3>Data files</h3>
+      <p class="dim small">Run the weekly refresh query and save each grid under the file name shown below (tab-separated, with headers). Drop the files here: each one is checked and compared with the copy in SharePoint before anything changes. Nothing is written until you press Publish. SharePoint keeps every earlier version of each file (Version history), so a bad upload can be rolled back there.</p>
+      <p id="mode" class="dim small"></p>
+      <label id="drop" class="drop">
+        <input id="file" type="file" accept=".tsv,.txt,.json,.js" multiple hidden>
+        <div class="big">Drop refresh files</div>
+        <div class="dim">or click to choose them (several at once is fine)</div>
+      </label>
+      <p id="unknown" class="dim small"></p>
+      <table id="files" class="grid"></table>
+      <p id="hint" class="dim small"></p>
+      <div class="actions"><button id="btnPublish" class="primary" disabled>Publish</button><button id="btnClear" class="ghost">Clear</button></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

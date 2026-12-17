@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Margin Tool</title>
+<link rel="stylesheet" href="style.css?v=f45b33ce">
+<script src="config.js?v=ed392172"></script>
+<script src="main.js?v=ded0e4c9" defer></script>
+</head>
+<body>
+<header><div class="brand">Quote Margin Tool</div><div class="hdr-r"><div id="asof" class="dim"></div><a id="adminLink" href="admin.html" class="small" hidden>Admin</a><div id="who" class="who small" hidden><span class="name"></span><button>Sign out</button></div></div></header>
+<main>
+  <div id="status" class="status">Loading…</div>
+  <div id="error" class="error" hidden></div>
+  <section id="signin" class="signin" hidden>
+    <div class="big">Sign in</div>
+    <p class="dim">Use your RWD Microsoft account.</p>
+    <button id="btnSignIn" class="primary">Sign in with Microsoft</button>
+  </section>
+
+  <section id="home" hidden>
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept="application/pdf" hidden>
+      <div class="big">Upload a quote</div>
+      <div class="dim">Drop a quote PDF (Order Report) here, or click to choose one.</div>
+    </label>
+  </section>
+
+  <section id="results" hidden>
+    <div class="bar"><div id="qhead"></div><div class="actions"><button id="btnReview">Request review</button><button id="btnMults" class="primary">Send multipliers</button><button id="btnNew" class="ghost">New quote</button></div></div>
+    <div id="review"></div>
+    <div id="tiles" class="tiles"></div>
+
+    <div class="card">
+      <div class="cardh"><h3>Multipliers</h3><div class="toggle"><button id="modeBasic" class="on">Basic</button><button id="modeAdv">Advanced</button></div></div>
+      <table id="mults" class="grid"></table>
+      <p class="dim small">Basic: choose a standard multiplier. Advanced: type any value, e.g. 0.1733. Typed values stay as "custom" when you switch back. Discount = 1 − multiplier ÷ 0.375. Labor doesn't change with your multipliers.</p>
+    </div>
+
+    <div class="card"><h3>Lines</h3><p class="dim small">Click a line to see its parts, labor and options.</p><table id="lines" class="grid lines"></table></div>
+    <div class="card"><h3>Glass savings</h3><div id="glass"></div></div>
+  </section>
+</main>
+</body>
+</html>
